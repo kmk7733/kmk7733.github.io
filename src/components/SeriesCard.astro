@@ -40,43 +40,45 @@ const status =
   .series-card {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
-    padding: 1rem;
-    border: 1px solid var(--line);
-    border-radius: calc(var(--radius) + 4px);
+    gap: 1.1rem;
+    padding: 0.85rem;
+    border: 2px solid var(--border);
     background: var(--surface);
     color: var(--text);
-    transition:
-      border-color 0.15s,
-      transform 0.15s;
+    text-decoration: none;
+    transition: background 0.15s;
   }
   .series-card:hover {
-    text-decoration: none;
-    border-color: var(--eye);
-    transform: translateY(-1px);
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .series-card:hover h3 {
+    color: var(--accent);
   }
   .thumb {
-    width: 5.5rem;
+    width: 5rem;
     aspect-ratio: 1;
     flex: none;
-    border-radius: 12px;
+    border: 0;
   }
   .thumb :global(img) {
     object-position: 50% 0%;
   }
   .meta {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--faint);
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    background: var(--screen);
+    color: var(--eye);
+    font: 11.5px/1.5 var(--pixel);
   }
   h3 {
-    margin: 0.2rem 0 0.1rem;
-    font-size: 1.2rem;
+    margin: 0.35rem 0 0.05rem;
+    font-size: 1.15rem;
+    transition: color 0.15s;
   }
   .sub {
     margin: 0;
     color: var(--muted);
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
 </style>

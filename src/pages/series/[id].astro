@@ -33,6 +33,7 @@ const ko = s.lang === 'ko';
   {s.subtitle && <p class="sub">{s.subtitle}</p>}
   <p class="desc">{s.description}</p>
 
+  <section class="card">
   <ol class="eps">
     {
       episodes.map((e) => (
@@ -53,6 +54,7 @@ const ko = s.lang === 'ko';
       ))
     }
   </ol>
+  </section>
 
   {
     s.origin && (
@@ -69,59 +71,67 @@ const ko = s.lang === 'ko';
   .banner {
     margin: 1.5rem 0 2rem;
     aspect-ratio: 16 / 7;
+    box-shadow: 5px 5px 0 var(--shadow);
   }
   .banner :global(img) {
     object-position: 50% 24%;
   }
   .kicker {
+    display: inline-block;
     margin: 0;
-    font-size: 0.8125rem;
-    font-weight: 650;
-    color: var(--faint);
+    padding: 0.15rem 0.5rem;
+    background: var(--screen);
+    color: var(--eye);
+    font: 12px/1.5 var(--pixel);
   }
   .title {
-    margin: 0.3rem 0 0.2rem;
-    font-size: clamp(1.9rem, 5vw, 2.4rem);
+    margin: 0.8rem 0 0.3rem;
+    font: 400 clamp(2rem, 6vw, 2.75rem) / 1.15 var(--pixel);
   }
   .sub {
     margin: 0;
-    font-size: 1.125rem;
-    color: var(--muted);
+    font-size: 1.0625rem;
     font-weight: 500;
+    color: var(--muted);
   }
   .desc {
-    margin: 1.25rem 0 2rem;
+    margin: 1.25rem 0 0.5rem;
+    max-width: 42rem;
     line-height: 1.85;
   }
   .eps {
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 1px solid var(--line);
+  }
+  .eps li + li a {
+    border-top: 1px dashed var(--line);
   }
   .eps a {
     display: grid;
     grid-template-columns: 3.5rem 1fr auto;
     gap: 1rem;
     align-items: baseline;
-    padding: 0.9rem 0;
-    border-bottom: 1px solid var(--line);
+    padding: 0.8rem 0;
     color: var(--text);
-  }
-  .eps a:hover {
     text-decoration: none;
+  }
+  .eps li:first-child a {
+    padding-top: 0;
   }
   .eps a:hover .t {
     color: var(--accent);
   }
   .ep,
   time {
-    font-family: var(--mono);
-    font-size: 0.8125rem;
+    font: 12px/1.6 var(--pixel);
     color: var(--faint);
   }
+  .ep {
+    color: var(--accent);
+  }
   .t {
-    font-weight: 580;
+    font-weight: 600;
   }
   .t-en {
     display: block;
@@ -133,7 +143,7 @@ const ko = s.lang === 'ko';
   }
   .origin {
     margin-top: 2rem;
-    font-size: 0.875rem;
+    font: 12px/1.5 var(--pixel);
     color: var(--faint);
   }
   @media (max-width: 520px) {

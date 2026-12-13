@@ -21,15 +21,22 @@ import { journals, conferences, workshops, patents, reviewing } from '../data/pu
     Full list on <a href="https://scholar.google.com/citations?user=y6bf1pQAAAAJ">Google Scholar</a>. * equal contribution.
   </p>
 
-  <h2 class="label">Journal articles</h2>
-  <PubList pubs={journals} />
+  <section class="card">
+    <h2 class="label">Journal articles</h2>
+    <PubList pubs={journals} />
+  </section>
 
-  <h2 class="label">Conference papers</h2>
-  <PubList pubs={conferences} />
+  <section class="card">
+    <h2 class="label">Conference papers</h2>
+    <PubList pubs={conferences} />
+  </section>
 
-  <h2 class="label">Workshop papers</h2>
-  <PubList pubs={workshops} />
+  <section class="card">
+    <h2 class="label">Workshop papers</h2>
+    <PubList pubs={workshops} />
+  </section>
 
+  <section class="card">
   <h2 class="label">Patents</h2>
   <ul class="patents">
     {
@@ -41,7 +48,9 @@ import { journals, conferences, workshops, patents, reviewing } from '../data/pu
       ))
     }
   </ul>
+  </section>
 
+  <section class="card">
   <h2 class="label">Reviewing</h2>
   <ul class="patents">
     {
@@ -53,21 +62,22 @@ import { journals, conferences, workshops, patents, reviewing } from '../data/pu
       ))
     }
   </ul>
+  </section>
 </Base>
 
 <style>
   .interests {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.5rem;
     list-style: none;
     padding: 0;
     margin: 1.25rem 0 0;
   }
   .scholar {
-    margin-top: 1.25rem;
-    font-size: 0.9375rem;
-    color: var(--faint);
+    margin: 1.25rem 0 0.5rem;
+    font-size: 0.875rem;
+    color: var(--muted);
   }
   .patents {
     list-style: none;
@@ -75,14 +85,18 @@ import { journals, conferences, workshops, patents, reviewing } from '../data/pu
     padding: 0;
   }
   .patents li {
-    padding: 0.8rem 0;
-    border-bottom: 1px solid var(--line);
+    padding: 0.75rem 0;
+    border-top: 1px dashed var(--line);
+  }
+  .patents li:first-child {
+    padding-top: 0;
+    border-top: 0;
   }
   .pt {
-    font-weight: 600;
+    font-weight: 650;
   }
   .pd {
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     color: var(--muted);
   }
   .review {
@@ -92,11 +106,9 @@ import { journals, conferences, workshops, patents, reviewing } from '../data/pu
     gap: 0.75rem;
   }
   .venue-tag {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    padding: 0.05rem 0.45rem;
-    border-radius: 5px;
+    padding: 0.1rem 0.45rem;
     background: var(--screen);
     color: var(--eye);
+    font: 11.5px/1.5 var(--pixel);
   }
 </style>

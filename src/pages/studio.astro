@@ -1,20 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Eyes from '../components/Eyes.astro';
 import { drawings, music } from '../data/studio';
 ---
 
 <Base title="Studio" description="Drawings and music by Minkyung Kim, away from the lab.">
-  <header class="studio-head">
-    <Eyes size={56} blink class="face" />
-    <div>
-      <h1 class="page-title">Studio</h1>
-      <p class="page-intro">Drawings and music, outside the lab.</p>
-    </div>
-  </header>
+  <h1 class="page-title">Studio</h1>
+  <p class="page-intro">Drawings and music, outside the lab.</p>
 
-  <section id="drawings">
+  <section id="drawings" class="card">
     <h2 class="label">Drawings</h2>
     {drawings.length === 0 && <p class="empty">Nothing here yet.</p>}
     {drawings.length > 0 && (
@@ -51,7 +45,7 @@ import { drawings, music } from '../data/studio';
     )}
   </section>
 
-  <section id="music">
+  <section id="music" class="card">
     <h2 class="label">Music</h2>
     {
       music.length > 0 ? (
@@ -80,21 +74,6 @@ import { drawings, music } from '../data/studio';
 </Base>
 
 <style>
-  .studio-head {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    margin-top: 2.5rem;
-  }
-  .studio-head :global(.face) {
-    border-radius: 15px;
-  }
-  .studio-head .page-title {
-    margin: 0;
-  }
-  .studio-head .page-intro {
-    margin: 0.2rem 0 0;
-  }
 
   .gallery {
     display: grid;
@@ -114,9 +93,8 @@ import { drawings, music } from '../data/studio';
   .frame {
     aspect-ratio: 2143 / 2965;
     overflow: hidden;
-    border-radius: 12px;
+    border: 2px solid var(--border);
     background: var(--screen);
-    box-shadow: 0 1px 0 var(--line);
     transition:
       transform 0.2s,
       box-shadow 0.2s;
@@ -155,7 +133,7 @@ import { drawings, music } from '../data/studio';
     color: var(--muted);
   }
   .year {
-    font-family: var(--mono);
+    font-family: var(--pixel);
     font-size: 0.75rem;
     color: var(--faint);
   }

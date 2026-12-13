@@ -24,7 +24,7 @@ const series = Object.entries(seriesList)
 
   {
     series.length > 0 && (
-      <section>
+      <section class="card">
         <h2 class="label">Series</h2>
         <div class="series">
           {series.map(({ id, s, count }) => (
@@ -35,7 +35,7 @@ const series = Object.entries(seriesList)
     )
   }
 
-  <section>
+  <section class="card">
     <h2 class="label">All posts</h2>
     <PostList posts={posts} groupByYear />
   </section>
@@ -45,7 +45,7 @@ const series = Object.entries(seriesList)
   .tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.5rem;
     margin-top: 1.25rem;
   }
   .series {

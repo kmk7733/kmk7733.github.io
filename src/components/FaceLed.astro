@@ -1,0 +1,211 @@
+---
+// The robot face as an LED dot-matrix screen inside a small window ("face.led").
+// Eyes blink and now and then glance around; a ticker scrolls along the bottom.
+interface Props {
+  mood?: 'open' | 'x';
+  ticker?: string;
+  title?: string;
+}
+const { mood = 'open', ticker = 'HELLO WORLD, I AM MINKYUNG.', title = 'face.led' } = Astro.props;
+const item = `${ticker} ✦ `;
+const run = item.repeat(3);
+---
+
+<div class="window" aria-hidden="true">
+  <div class="titlebar">
+    <span class="tdots"><i></i><i></i><i></i></span>
+    <span>{title}</span>
+    <span class="size">96×40</span>
+  </div>
+  <div class="panel">
+    <div class="led">
+      <div class:list={['eyes', mood]}>
+        {mood === 'x' ? (
+          <>
+            <b></b>
+            <b></b>
+          </>
+        ) : (
+          <>
+            <i></i>
+            <i></i>
+          </>
+        )}
+      </div>
+      <div class="ticker"><span>{run}</span><span>{run}</span></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .window {
+    overflow: hidden;
+    border: 3px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 6px 6px 0 var(--shadow);
+    background: var(--screen);
+  }
+  .titlebar {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    height: 36px;
+    padding: 0 0.85rem;
+    border-bottom: 3px solid var(--border);
+    background: var(--surface);
+    font: 13px/1 var(--pixel);
+    color: var(--text);
+  }
+  .size {
+    margin-left: auto;
+    color: var(--faint);
+  }
+  .tdots {
+    display: flex;
+    gap: 6px;
+  }
+  .tdots i {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+  }
+  .tdots i:first-child {
+    background: var(--eye);
+  }
+  .panel {
+    position: relative;
+    height: 280px;
+    background:
+      radial-gradient(circle, #262a28 1.4px, transparent 1.8px) 0 0 / 6px 6px,
+      var(--screen);
+  }
+  .led {
+    position: absolute;
+    inset: 0;
+    /* light up only through a grid of round dots, so everything inside looks like LEDs */
+    -webkit-mask: radial-gradient(circle, #000 1.7px, transparent 2.1px) 0 0 / 6px 6px;
+    mask: radial-gradient(circle, #000 1.7px, transparent 2.1px) 0 0 / 6px 6px;
+  }
+  .eyes {
+    position: absolute;
+    top: 42px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 84px;
+  }
+  .eyes.open {
+    animation: glance 11s ease-in-out infinite;
+  }
+  .eyes i {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    background: var(--eye);
+    filter: drop-shadow(0 0 10px rgba(95, 212, 196, 0.9));
+    animation: blink 7s infinite;
+  }
+  /* broken robot: X eyes */
+  .eyes b {
+    position: relative;
+    width: 108px;
+    height: 108px;
+    filter: drop-shadow(0 0 10px rgba(95, 212, 196, 0.9));
+  }
+  .eyes b::before,
+  .eyes b::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 120px;
+    height: 22px;
+    border-radius: 11px;
+    background: var(--eye);
+    translate: -50% -50%;
+    rotate: 45deg;
+  }
+  .eyes b::after {
+    rotate: -45deg;
+  }
+  .ticker {
+    position: absolute;
+    left: 0;
+    bottom: 24px;
+    display: flex;
+    white-space: nowrap;
+    font: 32px/1 var(--pixel);
+    color: var(--ticker);
+    text-shadow: 0 0 8px rgba(255, 209, 102, 0.8);
+  }
+  .ticker span {
+    animation: ticker 16s linear infinite;
+  }
+
+  @keyframes blink {
+    0%,
+    3%,
+    48%,
+    51%,
+    53%,
+    56%,
+    100% {
+      transform: scaleY(1);
+    }
+    1.5%,
+    49.5%,
+    54.5% {
+      transform: scaleY(0.1);
+    }
+  }
+  /* now and then the robot looks around */
+  @keyframes glance {
+    0%,
+    22%,
+    40%,
+    66%,
+    84%,
+    100% {
+      translate: 0 0;
+    }
+    26%,
+    36% {
+      translate: -22px 0;
+    }
+    70%,
+    80% {
+      translate: 22px -6px;
+    }
+  }
+  @keyframes ticker {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  @media (max-width: 640px) {
+    .panel {
+      height: 200px;
+    }
+    .eyes {
+      top: 30px;
+      gap: 44px;
+    }
+    .eyes i,
+    .eyes b {
+      width: 72px;
+      height: 72px;
+    }
+    .eyes b::before,
+    .eyes b::after {
+      width: 82px;
+      height: 16px;
+    }
+    .ticker {
+      font-size: 24px;
+      bottom: 18px;
+    }
+  }
+</style>

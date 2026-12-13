@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import Eyes from '../components/Eyes.astro';
+import FaceLed from '../components/FaceLed.astro';
 ---
 
 <Base title="Not found">
+  <FaceLed mood="x" ticker="404 PAGE NOT FOUND" title="error.led" />
   <div class="nf">
-    <Eyes size={96} mood="x" />
     <h1>404</h1>
     <p>This page doesn’t exist, or the robot broke it. <span lang="ko">“이게 왜 안 되지…”</span></p>
     <a href="/">← Back home</a>
@@ -14,17 +14,16 @@ import Eyes from '../components/Eyes.astro';
 
 <style>
   .nf {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 5rem 0 3rem;
+    padding: 2.5rem 0 1rem;
   }
   h1 {
-    margin: 1.5rem 0 0.25rem;
-    font-size: 2.5rem;
+    margin: 0 0 0.5rem;
+    font: 400 2.75rem/1.1 var(--pixel);
   }
   p {
     color: var(--muted);
+  }
+  .nf a {
+    font: 13px/1 var(--pixel);
   }
 </style>

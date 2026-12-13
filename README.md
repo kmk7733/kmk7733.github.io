@@ -65,6 +65,7 @@ title: What Holds Our Gaze
 | 연재 정보 | `src/data/series.ts` |
 | Studio 그림·음악 | `src/data/studio.ts` (그림 파일은 `src/assets/studio/`) |
 | 색과 글꼴 | `src/styles/global.css` |
+| 홈 화면 LED 얼굴과 흐르는 글자 | `src/components/FaceLed.astro` (`ticker="..."`로 글자 변경) |
 
 ## 배포
 

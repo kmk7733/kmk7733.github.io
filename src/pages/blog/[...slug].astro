@@ -111,7 +111,7 @@ const t = ko
           </div>
         </div>
       ) : (
-        <div class="prose">
+        <div class="prose solo">
           <Content />
         </div>
       )
@@ -175,15 +175,20 @@ const t = ko
     text-align: center;
   }
   .kicker {
-    font-size: 0.8125rem;
-    font-weight: 650;
-    letter-spacing: 0.02em;
-    color: var(--accent);
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    background: var(--screen);
+    color: var(--eye);
+    font: 12px/1.5 var(--pixel);
+    text-decoration: none;
+  }
+  .kicker:hover {
+    color: #fff;
   }
   h1 {
-    margin: 0.4rem 0 0.5rem;
-    font-size: clamp(1.75rem, 5vw, 2.35rem);
-    line-height: 1.3;
+    margin: 0.9rem 0 0.4rem;
+    font: 400 clamp(1.8rem, 5.5vw, 2.5rem) / 1.3 var(--pixel);
+    letter-spacing: -0.01em;
   }
   .title-en {
     margin: 0 0 0.75rem;
@@ -194,18 +199,23 @@ const t = ko
   }
   .meta {
     margin: 0.75rem 0 0;
-    font-size: 0.9375rem;
+    font: 12.5px/1.5 var(--pixel);
     color: var(--faint);
   }
   .meta a {
     color: var(--muted);
+    text-decoration: none;
+  }
+  .meta a:hover {
+    color: var(--accent);
   }
   .dot {
     margin: 0 0.45rem;
   }
   .cover {
-    margin: 0 0 2.75rem;
+    margin: 0 0 2.5rem;
     aspect-ratio: 16 / 7;
+    box-shadow: 5px 5px 0 var(--shadow);
   }
   .cover :global(img) {
     object-position: 50% 24%;
@@ -213,8 +223,18 @@ const t = ko
 
   /* ---------- book spread: Korean left, English right, paragraph by paragraph ---------- */
   .book {
-    /* break out of the 44rem text column to a ~66rem two-page spread */
-    margin-inline: calc(50% - min(33rem, 50vw - 1.25rem));
+    /* break out of the text column to a ~66rem two-page spread, laid on a sheet of paper */
+    margin-inline: calc(50% - min(33rem, 50vw - 1.5rem));
+    padding: 1.75rem 3rem 2.25rem;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    box-shadow: 6px 6px 0 var(--shadow);
+  }
+  .solo {
+    padding: 1.75rem 2rem 2rem;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    box-shadow: 6px 6px 0 var(--shadow);
   }
   .sr {
     position: absolute;
@@ -224,30 +244,29 @@ const t = ko
   .switch {
     display: flex;
     justify-content: center;
-    gap: 0.25rem;
     width: fit-content;
-    margin: 0 auto 2.5rem;
-    padding: 0.25rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
+    margin: 0 auto 2.25rem;
+    border: 2px solid var(--border);
   }
   .switch label {
-    padding: 0.3rem 0.9rem;
-    border-radius: 999px;
-    font-size: 0.8125rem;
-    font-weight: 550;
+    padding: 0.35rem 0.9rem;
+    font: 12px/1.4 var(--pixel);
     color: var(--muted);
     cursor: pointer;
     user-select: none;
   }
+  .switch label + label {
+    border-left: 2px solid var(--border);
+  }
   .switch label:hover {
     color: var(--text);
+    background: var(--surface-2);
   }
   .book:has(#v-both:checked) label[for='v-both'],
   .book:has(#v-ko:checked) label[for='v-ko'],
   .book:has(#v-en:checked) label[for='v-en'] {
-    background: var(--text);
-    color: var(--bg);
+    background: var(--screen);
+    color: var(--eye);
   }
   .book:has(#v-both:focus-visible) label[for='v-both'],
   .book:has(#v-ko:focus-visible) label[for='v-ko'],
@@ -304,6 +323,10 @@ const t = ko
   @media (max-width: 860px) {
     .book {
       margin-inline: 0;
+      padding: 1.25rem 1.25rem 1.5rem;
+    }
+    .solo {
+      padding: 1.25rem;
     }
     .spread,
     .book:has(#v-ko:checked) .spread,
@@ -316,6 +339,9 @@ const t = ko
     .opt-both {
       display: none;
     }
+    .switch label[for='v-ko'] {
+      border-left: 0;
+    }
     .book:has(#v-both:checked) .en {
       display: none;
     }
@@ -323,24 +349,22 @@ const t = ko
       grid-column: 1;
     }
     .book:has(#v-both:checked) label[for='v-ko'] {
-      background: var(--text);
-      color: var(--bg);
+      background: var(--screen);
+      color: var(--eye);
     }
   }
 
   .origin {
-    margin: 3rem 0 0;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--line);
-    font-size: 0.875rem;
+    margin: 2.5rem 0 0;
+    font: 12px/1.5 var(--pixel);
     color: var(--faint);
   }
   .series-nav {
-    margin-top: 2rem;
-    padding: 1.25rem 1.25rem 1rem;
-    border-radius: calc(var(--radius) + 4px);
+    margin-top: 1.25rem;
+    padding: 1.25rem 1.4rem 1rem;
+    border: 2px solid var(--border);
     background: var(--surface);
-    border: 1px solid var(--line);
+    box-shadow: 5px 5px 0 var(--shadow);
   }
   .sn-head {
     display: flex;
@@ -350,11 +374,15 @@ const t = ko
     margin-bottom: 0.5rem;
   }
   .sn-head a {
-    font-weight: 700;
+    font: 14px/1.3 var(--pixel);
     color: var(--text);
+    text-decoration: none;
+  }
+  .sn-head a::before {
+    content: '▶ ';
   }
   .sn-head span {
-    font-size: 0.8125rem;
+    font: 12px/1.4 var(--pixel);
     color: var(--faint);
   }
   ol {
@@ -368,10 +396,10 @@ const t = ko
     padding: 0.4rem 0;
     color: var(--muted);
     font-size: 0.9375rem;
+    text-decoration: none;
   }
   ol a:hover {
     color: var(--text);
-    text-decoration: none;
   }
   ol a[aria-current='page'] {
     color: var(--text);
@@ -380,10 +408,9 @@ const t = ko
   .ep {
     width: 1.5rem;
     flex: none;
-    font-family: var(--mono);
-    font-size: 0.8125rem;
+    padding-top: 0.15rem;
+    font: 12px/1.6 var(--pixel);
     color: var(--faint);
-    padding-top: 0.1rem;
   }
   ol a[aria-current='page'] .ep {
     color: var(--accent);
@@ -394,14 +421,12 @@ const t = ko
     gap: 1rem;
     margin-top: 1rem;
     padding-top: 1rem;
-    border-top: 1px solid var(--line);
+    border-top: 1px dashed var(--line);
   }
   .pn {
     display: flex;
     flex-direction: column;
     color: var(--text);
-  }
-  .pn:hover {
     text-decoration: none;
   }
   .pn:hover .pn-title {
@@ -411,7 +436,7 @@ const t = ko
     text-align: right;
   }
   .pn-label {
-    font-size: 0.75rem;
+    font: 11.5px/1.6 var(--pixel);
     color: var(--faint);
   }
   .pn-title {
