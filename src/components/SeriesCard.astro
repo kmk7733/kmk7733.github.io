@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import type { Series } from '../data/series';
+
+interface Props {
+  id: string;
+  series: Series;
+  count: number;
+  years?: string;
+}
+const { id, series, count, years } = Astro.props;
+const status =
+  series.lang === 'ko'
+    ? series.status === 'complete'
+      ? '완결'
+      : '연재 중'
+    : series.status === 'complete'
+      ? 'Complete'
+      : 'Ongoing';
+---
+
+<a class="series-card" href={`/series/${id}/`}>
+  {
+    series.cover && (
+      <div class="cover-crop thumb">
+        <Image src={series.cover} alt="" width={320} />
+      </div>
+    )
+  }
+  <div class="body">
+    <div class="meta">
+      Series · {series.lang === 'ko' ? `${count}편` : `${count} posts`} · {status}{years && ` · ${years}`}
+    </div>
+    <h3>{series.title}</h3>
+    {series.subtitle && <p class="sub" lang={series.lang}>{series.subtitle}</p>}
+  </div>
+</a>
+
+<style>
+  .series-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) + 4px);
+    background: var(--surface);
+    color: var(--text);
+    transition:
+      border-color 0.15s,
+      transform 0.15s;
+  }
+  .series-card:hover {
+    text-decoration: none;
+    border-color: var(--eye);
+    transform: translateY(-1px);
+  }
+  .thumb {
+    width: 5.5rem;
+    aspect-ratio: 1;
+    flex: none;
+    border-radius: 12px;
+  }
+  .thumb :global(img) {
+    object-position: 50% 0%;
+  }
+  .meta {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--faint);
+  }
+  h3 {
+    margin: 0.2rem 0 0.1rem;
+    font-size: 1.2rem;
+  }
+  .sub {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+</style>

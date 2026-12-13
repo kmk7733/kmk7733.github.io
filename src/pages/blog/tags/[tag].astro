@@ -1,0 +1,43 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostList from '../../../components/PostList.astro';
+import { tagLabels } from '../../../data/profile';
+import { getPosts } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+  return tags.map((tag) => ({ params: { tag }, props: { tag, allTags: tags } }));
+}
+
+const { tag, allTags } = Astro.props;
+const posts = (await getPosts()).filter((p) => p.data.tags.includes(tag));
+const label = tagLabels[tag] ?? tag;
+---
+
+<Base title={`${label} · Writing`}>
+  <h1 class="page-title">{label}</h1>
+  <p class="page-intro">{posts.length} {posts.length === 1 ? 'post' : 'posts'}</p>
+
+  <nav class="tags" aria-label="Tags">
+    <a class="tag-chip" href="/blog/">All</a>
+    {
+      allTags.map((t) => (
+        <a class="tag-chip" href={`/blog/tags/${t}/`} aria-current={t === tag ? 'page' : undefined}>
+          {tagLabels[t] ?? t}
+        </a>
+      ))
+    }
+  </nav>
+
+  <PostList posts={posts} groupByYear />
+</Base>
+
+<style>
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 1.25rem 0 1rem;
+  }
+</style>

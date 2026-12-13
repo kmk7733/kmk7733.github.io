@@ -1,0 +1,147 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { seriesList } from '../../data/series';
+import { getPosts, getTranslations, postsInSeries, shortDate } from '../../lib/posts';
+
+export function getStaticPaths() {
+  return Object.keys(seriesList).map((id) => ({ params: { id } }));
+}
+
+const { id } = Astro.params as { id: string };
+const s = seriesList[id];
+const episodes = postsInSeries(await getPosts(), id);
+const translations = await getTranslations();
+const ko = s.lang === 'ko';
+---
+
+<Base title={s.title} description={s.description} lang={s.lang}>
+  <link
+    slot="head"
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap"
+  />
+  {
+    s.cover && (
+      <figure class="cover-crop banner">
+        <Image src={s.cover} alt="" widths={[720, 1440]} sizes="(max-width: 760px) 100vw, 704px" />
+      </figure>
+    )
+  }
+  <p class="kicker">Series · {episodes.length}{ko ? '편' : ' posts'} · {s.status === 'complete' ? (ko ? '완결' : 'Complete') : ko ? '연재 중' : 'Ongoing'}</p>
+  <h1 class="title">{s.title}</h1>
+  {s.subtitle && <p class="sub">{s.subtitle}</p>}
+  <p class="desc">{s.description}</p>
+
+  <ol class="eps">
+    {
+      episodes.map((e) => (
+        <li>
+          <a href={`/blog/${e.id}/`}>
+            <span class="ep">EP.{e.data.episode}</span>
+            <span class="t">
+              {e.data.title}
+              {translations.get(e.id) && (
+                <span class="t-en" lang="en">
+                  {translations.get(e.id)!.data.title}
+                </span>
+              )}
+            </span>
+            <time datetime={e.data.date?.toISOString()}>{shortDate(e.data.date)}</time>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+
+  {
+    s.origin && (
+      <p class="origin">
+        {ko ? '이 연재는 ' : 'First published on '}
+        <a href={s.origin.url}>{s.origin.name}</a>
+        {ko ? '에 처음 실렸습니다.' : '.'}
+      </p>
+    )
+  }
+</Base>
+
+<style>
+  .banner {
+    margin: 1.5rem 0 2rem;
+    aspect-ratio: 16 / 7;
+  }
+  .banner :global(img) {
+    object-position: 50% 24%;
+  }
+  .kicker {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 650;
+    color: var(--faint);
+  }
+  .title {
+    margin: 0.3rem 0 0.2rem;
+    font-size: clamp(1.9rem, 5vw, 2.4rem);
+  }
+  .sub {
+    margin: 0;
+    font-size: 1.125rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .desc {
+    margin: 1.25rem 0 2rem;
+    line-height: 1.85;
+  }
+  .eps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .eps a {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+  }
+  .eps a:hover {
+    text-decoration: none;
+  }
+  .eps a:hover .t {
+    color: var(--accent);
+  }
+  .ep,
+  time {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--faint);
+  }
+  .t {
+    font-weight: 580;
+  }
+  .t-en {
+    display: block;
+    font-family: var(--serif-en);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    color: var(--faint);
+  }
+  .origin {
+    margin-top: 2rem;
+    font-size: 0.875rem;
+    color: var(--faint);
+  }
+  @media (max-width: 520px) {
+    .eps a {
+      grid-template-columns: 3rem 1fr;
+    }
+    .eps time {
+      display: none;
+    }
+  }
+</style>

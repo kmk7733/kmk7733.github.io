@@ -1,0 +1,421 @@
+---
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { seriesList } from '../../data/series';
+import { tagLabels } from '../../data/profile';
+import {
+  getPosts,
+  getTranslations,
+  postsInSeries,
+  formatDate,
+  excerpt,
+  countBlocks,
+  type Post,
+} from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}
+
+const { post, posts } = Astro.props as { post: Post; posts: Post[] };
+const { Content } = await render(post);
+const { data } = post;
+const ko = data.lang === 'ko';
+
+// English version (index.en.md next to index.md) turns the page into a two-column "book" spread.
+const translations = await getTranslations();
+const translation = translations.get(post.id);
+const ContentEn = translation ? (await render(translation)).Content : undefined;
+if (translation) {
+  const a = countBlocks(post.rendered?.html);
+  const b = countBlocks(translation.rendered?.html);
+  if (a !== b) console.warn(`[book] ${post.id}: ${a} Korean blocks vs ${b} English blocks; rows will not line up.`);
+}
+
+const series = data.series ? seriesList[data.series] : undefined;
+const episodes = data.series ? postsInSeries(posts, data.series) : [];
+const idx = episodes.findIndex((p) => p.id === post.id);
+const prev = idx > 0 ? episodes[idx - 1] : undefined;
+const next = idx >= 0 && idx < episodes.length - 1 ? episodes[idx + 1] : undefined;
+
+const ogImage = data.cover ? (await getImage({ src: data.cover, width: 1200, format: 'jpg' })).src : undefined;
+const t = ko
+  ? { prev: '이전 글', next: '다음 글', complete: '완결', ongoing: '연재 중', unit: '편', origin: '처음 연재된 곳' }
+  : { prev: 'Previous', next: 'Next', complete: 'Complete', ongoing: 'Ongoing', unit: 'posts', origin: 'Originally published on' };
+---
+
+<Base title={data.title} description={excerpt(post)} lang={data.lang} image={ogImage}>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Serif+KR:wght@400;600&display=swap"
+    />
+  </Fragment>
+
+  <article>
+    <header class:list={['post-head', { centered: translation }]}>
+      {
+        series && (
+          <a class="kicker" href={`/series/${data.series}/`}>
+            {series.title} · EP.{data.episode}
+          </a>
+        )
+      }
+      <h1>{data.title}</h1>
+      {translation && <p class="title-en" lang="en">{translation.data.title}</p>}
+      <p class="meta">
+        <time datetime={data.date?.toISOString()}>{formatDate(data.date, data.lang)}</time>
+        {
+          data.tags.map((tag) => (
+            <>
+              <span class="dot">·</span>
+              <a href={`/blog/tags/${tag}/`}>{tagLabels[tag] ?? tag}</a>
+            </>
+          ))
+        }
+      </p>
+    </header>
+
+    {
+      data.cover && (
+        <figure class="cover-crop cover">
+          <Image src={data.cover} alt={data.coverAlt} widths={[720, 1440]} sizes="(max-width: 760px) 100vw, 704px" />
+        </figure>
+      )
+    }
+
+    {
+      translation && ContentEn ? (
+        <div class="book">
+          <input class="sr" type="radio" name="view" id="v-both" checked />
+          <input class="sr" type="radio" name="view" id="v-ko" />
+          <input class="sr" type="radio" name="view" id="v-en" />
+          <div class="switch" role="group" aria-label="Language">
+            <label for="v-both" class="opt-both">
+              나란히 · Side by side
+            </label>
+            <label for="v-ko">한국어</label>
+            <label for="v-en">English</label>
+          </div>
+          <div class="spread">
+            <div class="col ko prose" lang="ko">
+              <Content />
+            </div>
+            <div class="col en prose" lang="en">
+              <ContentEn />
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div class="prose">
+          <Content />
+        </div>
+      )
+    }
+
+    {
+      data.originalUrl && (
+        <p class="origin">
+          {t.origin} <a href={data.originalUrl}>{series?.origin?.name ?? new URL(data.originalUrl).hostname}</a>
+        </p>
+      )
+    }
+
+    {
+      series && (
+        <nav class="series-nav" aria-label="Series">
+          <div class="sn-head">
+            <a href={`/series/${data.series}/`}>{series.title}</a>
+            <span>
+              {episodes.length}
+              {t.unit} · {series.status === 'complete' ? t.complete : t.ongoing}
+            </span>
+          </div>
+          <ol>
+            {episodes.map((e) => (
+              <li>
+                <a href={`/blog/${e.id}/`} aria-current={e.id === post.id ? 'page' : undefined}>
+                  <span class="ep">{e.data.episode}</span>
+                  <span>{e.data.title}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <div class="prevnext">
+            {prev ? (
+              <a href={`/blog/${prev.id}/`} class="pn">
+                <span class="pn-label">← {t.prev}</span>
+                <span class="pn-title">{prev.data.title}</span>
+              </a>
+            ) : (
+              <span />
+            )}
+            {next && (
+              <a href={`/blog/${next.id}/`} class="pn right">
+                <span class="pn-label">{t.next} →</span>
+                <span class="pn-title">{next.data.title}</span>
+              </a>
+            )}
+          </div>
+        </nav>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .post-head {
+    margin: 2.5rem 0 2rem;
+  }
+  .post-head.centered {
+    text-align: center;
+  }
+  .kicker {
+    font-size: 0.8125rem;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+  }
+  h1 {
+    margin: 0.4rem 0 0.5rem;
+    font-size: clamp(1.75rem, 5vw, 2.35rem);
+    line-height: 1.3;
+  }
+  .title-en {
+    margin: 0 0 0.75rem;
+    font-family: var(--serif-en);
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--muted);
+  }
+  .meta {
+    margin: 0.75rem 0 0;
+    font-size: 0.9375rem;
+    color: var(--faint);
+  }
+  .meta a {
+    color: var(--muted);
+  }
+  .dot {
+    margin: 0 0.45rem;
+  }
+  .cover {
+    margin: 0 0 2.75rem;
+    aspect-ratio: 16 / 7;
+  }
+  .cover :global(img) {
+    object-position: 50% 24%;
+  }
+
+  /* ---------- book spread: Korean left, English right, paragraph by paragraph ---------- */
+  .book {
+    /* break out of the 44rem text column to a ~66rem two-page spread */
+    margin-inline: calc(50% - min(33rem, 50vw - 1.25rem));
+  }
+  .sr {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .switch {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    width: fit-content;
+    margin: 0 auto 2.5rem;
+    padding: 0.25rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+  .switch label {
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 550;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+  }
+  .switch label:hover {
+    color: var(--text);
+  }
+  .book:has(#v-both:checked) label[for='v-both'],
+  .book:has(#v-ko:checked) label[for='v-ko'],
+  .book:has(#v-en:checked) label[for='v-en'] {
+    background: var(--text);
+    color: var(--bg);
+  }
+  .book:has(#v-both:focus-visible) label[for='v-both'],
+  .book:has(#v-ko:focus-visible) label[for='v-ko'],
+  .book:has(#v-en:focus-visible) label[for='v-en'] {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .spread {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-flow: row dense; /* each language fills its own column from the top */
+    column-gap: 4.5rem;
+  }
+  .spread::before {
+    /* the book's spine */
+    content: '';
+    position: absolute;
+    inset-block: 0.4rem 1.5rem;
+    left: 50%;
+    width: 1px;
+    background: var(--line);
+  }
+  .col {
+    display: contents;
+  }
+  .ko > :global(*) {
+    grid-column: 1;
+  }
+  .en > :global(*) {
+    grid-column: 2;
+  }
+
+  /* one language at a time (desktop) */
+  .book:has(#v-ko:checked) .spread,
+  .book:has(#v-en:checked) .spread {
+    grid-template-columns: minmax(0, 44rem);
+    justify-content: center;
+  }
+  .book:has(#v-ko:checked) .spread::before,
+  .book:has(#v-en:checked) .spread::before {
+    display: none;
+  }
+  .book:has(#v-ko:checked) .en,
+  .book:has(#v-en:checked) .ko {
+    display: none;
+  }
+  .book:has(#v-en:checked) .en > :global(*) {
+    grid-column: 1;
+  }
+
+  /* phones and narrow windows: one column with a 한국어 / English toggle */
+  @media (max-width: 860px) {
+    .book {
+      margin-inline: 0;
+    }
+    .spread,
+    .book:has(#v-ko:checked) .spread,
+    .book:has(#v-en:checked) .spread {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .spread::before {
+      display: none;
+    }
+    .opt-both {
+      display: none;
+    }
+    .book:has(#v-both:checked) .en {
+      display: none;
+    }
+    .en > :global(*) {
+      grid-column: 1;
+    }
+    .book:has(#v-both:checked) label[for='v-ko'] {
+      background: var(--text);
+      color: var(--bg);
+    }
+  }
+
+  .origin {
+    margin: 3rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.875rem;
+    color: var(--faint);
+  }
+  .series-nav {
+    margin-top: 2rem;
+    padding: 1.25rem 1.25rem 1rem;
+    border-radius: calc(var(--radius) + 4px);
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .sn-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .sn-head a {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .sn-head span {
+    font-size: 0.8125rem;
+    color: var(--faint);
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  ol a {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.4rem 0;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  ol a:hover {
+    color: var(--text);
+    text-decoration: none;
+  }
+  ol a[aria-current='page'] {
+    color: var(--text);
+    font-weight: 650;
+  }
+  .ep {
+    width: 1.5rem;
+    flex: none;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--faint);
+    padding-top: 0.1rem;
+  }
+  ol a[aria-current='page'] .ep {
+    color: var(--accent);
+  }
+  .prevnext {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .pn {
+    display: flex;
+    flex-direction: column;
+    color: var(--text);
+  }
+  .pn:hover {
+    text-decoration: none;
+  }
+  .pn:hover .pn-title {
+    color: var(--accent);
+  }
+  .pn.right {
+    text-align: right;
+  }
+  .pn-label {
+    font-size: 0.75rem;
+    color: var(--faint);
+  }
+  .pn-title {
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+</style>

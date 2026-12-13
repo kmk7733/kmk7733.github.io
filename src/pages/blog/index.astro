@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import SeriesCard from '../../components/SeriesCard.astro';
+import { seriesList } from '../../data/series';
+import { tagLabels } from '../../data/profile';
+import { getPosts, postsInSeries } from '../../lib/posts';
+
+const posts = await getPosts();
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+const series = Object.entries(seriesList)
+  .map(([id, s]) => ({ id, s, count: postsInSeries(posts, id).length }))
+  .filter((x) => x.count > 0);
+---
+
+<Base title="Writing" description="Notes on robots, research, career, and hobbies.">
+  <h1 class="page-title">Writing</h1>
+  <p class="page-intro">Robots, research, career, and the occasional hobby. Most posts are in Korean.</p>
+
+  <nav class="tags" aria-label="Tags">
+    <a class="tag-chip" href="/blog/" aria-current="page">All</a>
+    {tags.map((t) => <a class="tag-chip" href={`/blog/tags/${t}/`}>{tagLabels[t] ?? t}</a>)}
+  </nav>
+
+  {
+    series.length > 0 && (
+      <section>
+        <h2 class="label">Series</h2>
+        <div class="series">
+          {series.map(({ id, s, count }) => (
+            <SeriesCard id={id} series={s} count={count} years="2026" />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section>
+    <h2 class="label">All posts</h2>
+    <PostList posts={posts} groupByYear />
+  </section>
+</Base>
+
+<style>
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.25rem;
+  }
+  .series {
+    display: grid;
+    gap: 0.75rem;
+  }
+</style>

@@ -1,0 +1,136 @@
+---
+import '../styles/global.css';
+import Eyes from '../components/Eyes.astro';
+import { profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: 'en' | 'ko';
+  image?: string;
+}
+const { title, description = profile.tagline, lang = 'en', image } = Astro.props;
+const fullTitle = title ? `${title} · ${profile.name}` : profile.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/research/', label: 'Research' },
+  { href: '/blog/', label: 'Writing', also: ['/series/'] },
+  { href: '/studio/', label: 'Studio' },
+];
+const isActive = (item: (typeof nav)[number]) =>
+  path.startsWith(item.href) || (item.also ?? []).some((p) => path.startsWith(p));
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${profile.name} — Writing`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label={`${profile.name}, home`}>
+        <Eyes size={26} blink />
+        <span>{profile.name}</span>
+      </a>
+      <nav aria-label="Main">
+        {
+          nav.map((item) => (
+            <a href={item.href} aria-current={isActive(item) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <slot />
+    </main>
+
+    <footer class="site-footer wrap">
+      <span>© {new Date().getFullYear()} {profile.name}</span>
+      <span class="dot">·</span>
+      <a href="/rss.xml">RSS</a>
+      <span class="dot">·</span>
+      <a href="https://github.com/kmk7733">GitHub</a>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.5rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text);
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .brand:hover {
+    color: var(--text);
+    text-decoration: none;
+  }
+  nav {
+    display: flex;
+    gap: 1.25rem;
+  }
+  nav a {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    padding-block: 0.25rem;
+  }
+  nav a:hover {
+    color: var(--text);
+    text-decoration: none;
+  }
+  nav a[aria-current='page'] {
+    color: var(--text);
+    box-shadow: inset 0 -2px 0 var(--eye);
+  }
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 2rem 3rem;
+    /* rule aligned with the text column, not the padded box */
+    background: linear-gradient(var(--line), var(--line)) no-repeat center top / calc(100% - 2.5rem) 1px;
+    font-size: 0.875rem;
+    color: var(--faint);
+  }
+  .site-footer a {
+    color: var(--muted);
+  }
+  @media (max-width: 420px) {
+    .brand span {
+      display: none;
+    }
+  }
+</style>

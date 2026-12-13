@@ -1,0 +1,211 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Eyes from '../components/Eyes.astro';
+import { drawings, music } from '../data/studio';
+---
+
+<Base title="Studio" description="Drawings and music by Minkyung Kim, away from the lab.">
+  <header class="studio-head">
+    <Eyes size={56} blink class="face" />
+    <div>
+      <h1 class="page-title">Studio</h1>
+      <p class="page-intro">Drawings and music, outside the lab.</p>
+    </div>
+  </header>
+
+  <section id="drawings">
+    <h2 class="label">Drawings</h2>
+    {drawings.length === 0 && <p class="empty">Nothing here yet.</p>}
+    {drawings.length > 0 && (
+    <ul class="gallery">
+      {
+        drawings.map((d) => {
+          const tile = (
+            <>
+              <div class="frame">
+                <Image src={d.image} alt={d.title} width={480} />
+              </div>
+              <figcaption>
+                <span class="title">
+                  {d.title}
+                  {d.titleKo && (
+                    <span class="title-ko" lang="ko">
+                      {d.titleKo}
+                    </span>
+                  )}
+                </span>
+                {d.note && <span class="note">{d.note}</span>}
+                <span class="year">{d.year}</span>
+              </figcaption>
+            </>
+          );
+          return (
+            <li>
+              <figure>{d.href ? <a href={d.href}>{tile}</a> : tile}</figure>
+            </li>
+          );
+        })
+      }
+    </ul>
+    )}
+  </section>
+
+  <section id="music">
+    <h2 class="label">Music</h2>
+    {
+      music.length > 0 ? (
+        <ul class="music">
+          {music.map((m) => (
+            <li>
+              <span class="m-title">{m.href ? <a href={m.href}>{m.title}</a> : m.title}</span>
+              <span class="m-artist">{m.artist}</span>
+              {m.note && <span class="m-note">{m.note}</span>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <>
+          <p class="empty">Nothing here yet.</p>
+          {import.meta.env.DEV && (
+            <p class="dev-hint" lang="ko">
+              (미리보기에서만 보이는 안내) 그림과 음악은 <code>src/data/studio.ts</code>에 추가하면
+              "Nothing here yet." 대신 목록이 보여요.
+            </p>
+          )}
+        </>
+      )
+    }
+  </section>
+</Base>
+
+<style>
+  .studio-head {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .studio-head :global(.face) {
+    border-radius: 15px;
+  }
+  .studio-head .page-title {
+    margin: 0;
+  }
+  .studio-head .page-intro {
+    margin: 0.2rem 0 0;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  figure {
+    margin: 0;
+  }
+  figure a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .frame {
+    aspect-ratio: 2143 / 2965;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--screen);
+    box-shadow: 0 1px 0 var(--line);
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+  }
+  .frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  figure a:hover .frame {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.45);
+  }
+  figure a:hover .title {
+    color: var(--accent);
+  }
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin-top: 0.7rem;
+  }
+  .title {
+    font-weight: 620;
+    transition: color 0.15s;
+  }
+  .title-ko {
+    margin-left: 0.4rem;
+    font-weight: 450;
+    font-size: 0.875rem;
+    color: var(--faint);
+  }
+  .note {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .year {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--faint);
+  }
+
+  .music {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .music li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    align-items: baseline;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .m-title {
+    font-weight: 600;
+  }
+  .m-artist {
+    color: var(--muted);
+  }
+  .m-note {
+    flex-basis: 100%;
+    font-size: 0.875rem;
+    color: var(--faint);
+  }
+  @media (max-width: 560px) {
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem 0.9rem;
+    }
+  }
+  .empty {
+    margin: 0;
+    color: var(--faint);
+  }
+  section {
+    scroll-margin-top: 1.5rem;
+  }
+  .dev-hint {
+    padding: 0.9rem 1rem;
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    font-size: 0.875rem;
+    color: var(--faint);
+  }
+  .dev-hint code {
+    font-family: var(--mono);
+    font-size: 0.85em;
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Eyes from '../components/Eyes.astro';
+---
+
+<Base title="Not found">
+  <div class="nf">
+    <Eyes size={96} mood="x" />
+    <h1>404</h1>
+    <p>This page doesn’t exist, or the robot broke it. <span lang="ko">“이게 왜 안 되지…”</span></p>
+    <a href="/">← Back home</a>
+  </div>
+</Base>
+
+<style>
+  .nf {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 5rem 0 3rem;
+  }
+  h1 {
+    margin: 1.5rem 0 0.25rem;
+    font-size: 2.5rem;
+  }
+  p {
+    color: var(--muted);
+  }
+</style>

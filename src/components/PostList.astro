@@ -1,0 +1,117 @@
+---
+import { seriesList } from '../data/series';
+import { shortDate, getTranslations, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  groupByYear?: boolean;
+}
+const { posts, groupByYear = false } = Astro.props;
+const translations = await getTranslations();
+
+const groups: [string, Post[]][] = [];
+for (const p of posts) {
+  const key = groupByYear ? (p.data.date ? String(p.data.date.getUTCFullYear()) : 'Undated') : '';
+  const last = groups.at(-1);
+  if (last && last[0] === key) last[1].push(p);
+  else groups.push([key, [p]]);
+}
+---
+
+{
+  groups.map(([year, items]) => (
+    <section class="group">
+      {groupByYear && <h3 class="year">{year}</h3>}
+      <ul class="posts">
+        {items.map((p) => {
+          const s = p.data.series ? seriesList[p.data.series] : undefined;
+          return (
+            <li>
+              <a href={`/blog/${p.id}/`} lang={p.data.lang}>
+                <time datetime={p.data.date?.toISOString()}>{shortDate(p.data.date)}</time>
+                <span class="title">
+                  {s && (
+                    <span class="kicker">
+                      {s.title} · EP.{p.data.episode}
+                    </span>
+                  )}
+                  {p.data.title}
+                  {translations.has(p.id) && (
+                    <span class="en" title="Korean and English versions" lang="en">
+                      KOR/EN
+                    </span>
+                  )}
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))
+}
+
+<style>
+  .year {
+    margin: 2.25rem 0 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 650;
+    color: var(--faint);
+  }
+  .posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .posts a {
+    display: grid;
+    grid-template-columns: 6.25rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+  }
+  .posts a:hover {
+    text-decoration: none;
+  }
+  .posts a:hover .title {
+    color: var(--accent);
+  }
+  time {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--faint);
+    font-variant-numeric: tabular-nums;
+  }
+  .title {
+    font-weight: 550;
+    transition: color 0.15s;
+  }
+  .en {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0 0.35rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--faint);
+    vertical-align: 0.15em;
+  }
+  .kicker {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--faint);
+    margin-bottom: 0.1rem;
+  }
+  @media (max-width: 520px) {
+    .posts a {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+</style>

@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import PubList from '../components/PubList.astro';
+import { journals, conferences, workshops, patents, reviewing } from '../data/publications';
+---
+
+<Base title="Research" description="Publications and research interests of Minkyung Kim.">
+  <h1 class="page-title">Research</h1>
+  <p class="page-intro">
+    I study how to keep learning-enabled robots safe in the real world: quantifying the uncertainty of what a
+    robot perceives, and using it in planning and control so the robot knows when not to trust itself.
+  </p>
+  <ul class="interests">
+    <li class="tag-chip">Safety of learning-enabled systems</li>
+    <li class="tag-chip">Uncertainty quantification</li>
+    <li class="tag-chip">Learning for control</li>
+    <li class="tag-chip">Adaptive control</li>
+    <li class="tag-chip">Aerial robots</li>
+  </ul>
+  <p class="scholar">
+    Full list on <a href="https://scholar.google.com/citations?user=y6bf1pQAAAAJ">Google Scholar</a>. * equal contribution.
+  </p>
+
+  <h2 class="label">Journal articles</h2>
+  <PubList pubs={journals} />
+
+  <h2 class="label">Conference papers</h2>
+  <PubList pubs={conferences} />
+
+  <h2 class="label">Workshop papers</h2>
+  <PubList pubs={workshops} />
+
+  <h2 class="label">Patents</h2>
+  <ul class="patents">
+    {
+      patents.map((p) => (
+        <li>
+          <div class="pt">{p.title}</div>
+          <div class="pd">{p.detail}</div>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 class="label">Reviewing</h2>
+  <ul class="patents">
+    {
+      reviewing.map((r) => (
+        <li class="review">
+          <span class="venue-tag">{r.tag}</span>
+          <span class="pd">{r.venue}</span>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 0;
+  }
+  .scholar {
+    margin-top: 1.25rem;
+    font-size: 0.9375rem;
+    color: var(--faint);
+  }
+  .patents {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .patents li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .pt {
+    font-weight: 600;
+  }
+  .pd {
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  .review {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .venue-tag {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    padding: 0.05rem 0.45rem;
+    border-radius: 5px;
+    background: var(--screen);
+    color: var(--eye);
+  }
+</style>

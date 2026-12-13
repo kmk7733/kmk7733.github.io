@@ -1,0 +1,294 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf7;
+  --surface: #f2f0eb;
+  --text: #1f1f21;
+  --muted: #5f5f66;
+  --faint: #8e8e95;
+  --line: #e5e2db;
+  --accent: #0b7a6e;
+  --accent-hover: #065a51;
+  --mark: rgba(95, 212, 196, 0.32);
+  --eye: #5fd4c4;
+  --screen: #2a2a2a;
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
+    'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  /* essays read like a book: serif for both languages (fonts loaded on post pages) */
+  --serif-en: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --serif-ko: 'Newsreader', 'Noto Serif KR', 'AppleMyungjo', 'Nanum Myeongjo', serif;
+  --measure: 44rem;
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17171a;
+    --surface: #212125;
+    --text: #e8e8ea;
+    --muted: #a6a6ad;
+    --faint: #7b7b83;
+    --line: #2e2e33;
+    --accent: #6edccd;
+    --accent-hover: #a2eae0;
+    --mark: rgba(95, 212, 196, 0.2);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--measure) + 2.5rem);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+main {
+  padding-block: 1rem 5rem;
+}
+
+/* ---------- section labels & small text ---------- */
+.label {
+  margin: 3.75rem 0 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.page-title {
+  margin: 2.5rem 0 0.5rem;
+  font-size: clamp(1.9rem, 5vw, 2.4rem);
+}
+.page-intro {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.more {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  font-weight: 550;
+}
+
+.tag-chip {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+a.tag-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+.tag-chip[aria-current='page'] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+/* ---------- covers: portrait drawings, cropped around the eyes ---------- */
+.cover-crop {
+  overflow: hidden;
+  background: var(--screen);
+  border-radius: var(--radius);
+}
+.cover-crop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- long-form prose ---------- */
+.prose {
+  font-family: var(--serif-ko);
+  font-size: 1.0625rem;
+  line-height: 1.95;
+  letter-spacing: -0.01em;
+}
+.prose:lang(en) {
+  font-family: var(--serif-en);
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  letter-spacing: 0;
+  hyphens: auto;
+}
+.prose p {
+  margin: 0 0 1.5em;
+}
+.prose strong {
+  font-weight: 680;
+}
+.prose h2 {
+  margin: 2.5em 0 0.8em;
+  font-size: 1.35rem;
+}
+.prose h3 {
+  margin: 2em 0 0.6em;
+  font-size: 1.15rem;
+}
+.prose blockquote {
+  margin: 1.5em 0;
+  padding-left: 1.1em;
+  border-left: 3px solid var(--eye);
+  color: var(--muted);
+}
+.prose img {
+  margin: 2em auto;
+  border-radius: 10px;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+  margin: 0 0 1.5em;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 3em 0;
+}
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  background: var(--surface);
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+}
+/* Footnotes: small numbered notes under each essay. */
+.prose sup {
+  line-height: 0;
+  font-size: 0.68em;
+}
+.prose sup a {
+  margin-left: 0.1em;
+  padding: 0 0.1em;
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+}
+.prose .footnotes {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.prose .footnotes ol {
+  margin: 0;
+  padding-left: 1.4em;
+}
+.prose .footnotes li {
+  margin: 0 0 0.5em;
+  padding-left: 0.2em;
+  overflow-wrap: anywhere;
+}
+.prose .footnotes li::marker {
+  font-family: var(--mono);
+  color: var(--faint);
+}
+.prose .footnotes p {
+  margin: 0;
+}
+.prose .footnotes a {
+  color: var(--muted);
+}
+.prose .footnotes a[data-footnote-backref] {
+  margin-left: 0.25em;
+  color: var(--faint);
+  text-decoration: none;
+}
+.prose .footnotes em,
+.prose:lang(ko) .footnotes em {
+  font-style: italic;
+  background: none;
+}
+:target {
+  scroll-margin-top: 2rem;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Pretendard has no italic, and slanted Hangul reads poorly: highlight instead. */
+.prose:lang(ko) em {
+  font-style: normal;
+  background: linear-gradient(transparent 60%, var(--mark) 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

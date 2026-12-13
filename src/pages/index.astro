@@ -1,0 +1,186 @@
+---
+import Base from '../layouts/Base.astro';
+import Eyes from '../components/Eyes.astro';
+import PostList from '../components/PostList.astro';
+import SeriesCard from '../components/SeriesCard.astro';
+import PubList from '../components/PubList.astro';
+import { profile, news, education } from '../data/profile';
+import { journals, conferences } from '../data/publications';
+import { seriesList } from '../data/series';
+import { getPosts, postsInSeries } from '../lib/posts';
+
+const posts = await getPosts();
+const latest = posts.slice(0, 3);
+const selected = [...journals, ...conferences].filter((p) => p.selected).sort((a, b) => b.year - a.year);
+const featured = Object.entries(seriesList).map(([id, s]) => ({ id, s, count: postsInSeries(posts, id).length }));
+---
+
+<Base>
+  <section class="hero">
+    <Eyes size={76} blink class="avatar" />
+    <h1>{profile.name}</h1>
+    <p class="roles">{profile.roles.join(' · ')}</p>
+    <div class="bio">
+      <p>
+        I’m a Ph.D. candidate in Mechanical Science and Engineering at the University of Illinois
+        Urbana-Champaign, advised by Prof. Naira Hovakimyan. I also co-founded <a href="https://kestrelrobotics.ai"
+          >Kestrel Robotics</a
+        >.
+      </p>
+      <p>
+        My research focuses on the safety of learning-enabled robots, combining learning-based perception, motion
+        planning, and adaptive control. Before coming to Illinois, I studied mechanical engineering at KAIST.
+      </p>
+      <p>
+        Outside the lab, I like to <a href="/blog/">write</a>, <a href="/studio/#drawings">draw</a>, and <a
+          href="/studio/#music">listen to music</a
+        >.
+      </p>
+    </div>
+    <ul class="links">
+      {
+        profile.links.map((l) => (
+          <li>
+            <a href={l.href}>{l.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="label">News</h2>
+    <ul class="news">
+      {
+        news.map((n) => (
+          <li>
+            <span class="when">{n.date}</span>
+            <span>{n.href ? <a href={n.href}>{n.text}</a> : n.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="label">Education</h2>
+    <ul class="news edu">
+      {
+        education.map((e) => (
+          <li>
+            <span class="when">{e.when}</span>
+            <span>
+              <span class="degree">{e.degree}</span>
+              <span class="school">
+                {e.school}
+                {e.note && ` · ${e.note}`}
+              </span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="label">Selected publications</h2>
+    <PubList pubs={selected} />
+    <a class="more" href="/research/">All publications →</a>
+  </section>
+
+  <section>
+    <h2 class="label">Writing</h2>
+    {featured.map(({ id, s, count }) => <SeriesCard id={id} series={s} count={count} years="2026" />)}
+    <div class="latest">
+      <PostList posts={latest} />
+    </div>
+    <a class="more" href="/blog/">All writing →</a>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-top: 2.5rem;
+  }
+  .hero :global(.avatar) {
+    border-radius: 22px;
+  }
+  h1 {
+    margin: 1.5rem 0 0.25rem;
+    font-size: clamp(2.1rem, 6vw, 2.75rem);
+    letter-spacing: -0.03em;
+  }
+  .roles {
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .bio p {
+    margin: 0 0 1em;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+  }
+  .links a {
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 550;
+    color: var(--text);
+  }
+  .links a:hover {
+    border-color: var(--eye);
+    text-decoration: none;
+  }
+  .news {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .news li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 1rem;
+    padding: 0.45rem 0;
+  }
+  .when {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--faint);
+    padding-top: 0.2rem;
+  }
+  .news a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--eye);
+    text-underline-offset: 0.2em;
+  }
+  .news a:hover {
+    color: var(--accent);
+  }
+  .degree {
+    display: block;
+    font-weight: 600;
+  }
+  .school {
+    display: block;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  .latest {
+    margin-top: 0.75rem;
+  }
+  @media (max-width: 520px) {
+    .news li {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>

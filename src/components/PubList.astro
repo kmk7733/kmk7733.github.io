@@ -1,0 +1,102 @@
+---
+import { me, type Pub } from '../data/publications';
+
+interface Props {
+  pubs: Pub[];
+}
+const { pubs } = Astro.props;
+---
+
+<ul class="pubs">
+  {
+    pubs.map((p) => (
+      <li class="pub">
+        <div class="tagline">
+          <span class="venue-tag">{p.tag}</span>
+          {p.note && <span class="note">{p.note}</span>}
+        </div>
+        <div class="title">{p.title}</div>
+        <div class="authors">
+          {p.authors.map((a, i) => {
+            const isMe = a.replace(/\*$/, '') === me;
+            return (
+              <>
+                {isMe ? <strong>{a}</strong> : a}
+                {i < p.authors.length - 1 && ', '}
+              </>
+            );
+          })}
+        </div>
+        <div class="venue">{p.venue}</div>
+        {p.links && p.links.length > 0 && (
+          <div class="links">
+            {p.links.map((l) => (
+              <a href={l.href}>{l.label}</a>
+            ))}
+          </div>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .pubs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .pub {
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .pub:first-child {
+    padding-top: 0.25rem;
+  }
+  .tagline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.3rem;
+  }
+  .venue-tag,
+  .note {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    padding: 0.05rem 0.45rem;
+    border-radius: 5px;
+  }
+  .venue-tag {
+    background: var(--screen);
+    color: var(--eye);
+  }
+  .note {
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .title {
+    font-weight: 620;
+    line-height: 1.45;
+  }
+  .authors {
+    margin-top: 0.2rem;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  .authors strong {
+    color: var(--text);
+    font-weight: 650;
+  }
+  .venue {
+    font-size: 0.9375rem;
+    font-style: italic;
+    color: var(--muted);
+  }
+  .links {
+    display: flex;
+    gap: 0.9rem;
+    margin-top: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 550;
+  }
+</style>

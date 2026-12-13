@@ -1,0 +1,84 @@
+---
+// The ChillBot face: two glowing eyes on a dark screen (from the hand-drawn covers).
+interface Props {
+  size?: number;
+  mood?: 'open' | 'droop' | 'off' | 'x';
+  blink?: boolean;
+  class?: string;
+}
+const { size = 32, mood = 'open', blink = false, class: className } = Astro.props;
+const uid = `eyes-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg
+  class:list={['eyes', { blink }, className]}
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  aria-hidden="true"
+  focusable="false"
+>
+  <rect width="64" height="64" rx="16" fill="var(--screen)"></rect>
+  {
+    mood === 'droop' && (
+      <defs>
+        <clipPath id={`${uid}-l`}>
+          <polygon points="0,28 31,20 31,64 0,64" />
+        </clipPath>
+        <clipPath id={`${uid}-r`}>
+          <polygon points="33,20 64,28 64,64 33,64" />
+        </clipPath>
+      </defs>
+    )
+  }
+  <g class="pupils" fill="var(--eye)">
+    {
+      mood === 'open' && (
+        <>
+          <circle cx="22" cy="29" r="7.5" />
+          <circle cx="42" cy="29" r="7.5" />
+        </>
+      )
+    }
+    {
+      mood === 'droop' && (
+        <>
+          <circle cx="22" cy="29" r="7.5" clip-path={`url(#${uid}-l)`} />
+          <circle cx="42" cy="29" r="7.5" clip-path={`url(#${uid}-r)`} />
+        </>
+      )
+    }
+    {
+      mood === 'x' && (
+        <g stroke="var(--eye)" stroke-width="3.2" stroke-linecap="round">
+          <path d="M16 23l12 12M28 23L16 35" />
+          <path d="M36 23l12 12M48 23L36 35" />
+        </g>
+      )
+    }
+  </g>
+</svg>
+
+<style>
+  .eyes {
+    flex: none;
+    display: block;
+  }
+  .pupils {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .blink .pupils {
+    animation: blink 6.5s infinite;
+  }
+  @keyframes blink {
+    0%,
+    95%,
+    100% {
+      transform: scaleY(1);
+    }
+    97% {
+      transform: scaleY(0.08);
+    }
+  }
+</style>
