@@ -73,6 +73,18 @@ const isActive = (item: (typeof nav)[number]) =>
       <span class="dot">·</span>
       <a href="https://github.com/kmk7733">GitHub</a>
     </footer>
+
+    {
+      /* Cloudflare Web Analytics: cookie-free visitor counts. Only on the built site, so local previews aren't counted. */
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "b6da174eb6034e2a96313f8b9801c568"}'
+        />
+      )
+    }
   </body>
 </html>
 
