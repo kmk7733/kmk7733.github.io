@@ -88,9 +88,11 @@ const featured = Object.entries(seriesList).map(([id, s]) => ({ id, s, count: po
   </div>
 
   <section class="card">
-    <h2 class="label">Selected publications</h2>
+    <div class="card-head">
+      <h2 class="label">Selected publications</h2>
+      <span class="equal">* Equal contribution</span>
+    </div>
     <PubList pubs={selected} />
-    <p class="equal">* Equal contribution</p>
     <a class="more" href="/research/">All publications →</a>
   </section>
 
@@ -168,10 +170,20 @@ const featured = Object.entries(seriesList).map(([id, s]) => ({ id, s, count: po
     font-size: 0.875rem;
     color: var(--muted);
   }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    margin-bottom: 1.1rem;
+  }
+  .card-head .label {
+    margin: 0;
+  }
   .equal {
-    margin: 0.6rem 0 0;
-    font-size: 0.8125rem;
-    color: var(--faint);
+    font: 12px/1.4 var(--pixel);
+    color: var(--muted);
   }
   .latest {
     margin-top: 0.75rem;
