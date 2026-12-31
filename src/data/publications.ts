@@ -13,6 +13,24 @@ export type Pub = {
 
 export const me = 'M. Kim';
 
+// Submitted and public on arXiv. The venue is left unnamed on purpose while it is under
+// double-anonymous review; switch to the journal name once it is accepted.
+export const preprints: Pub[] = [
+  {
+    title: 'DeSimplex: Uncertainty-Aware Runtime Assurance Architecture for Learning-Enabled Autonomy',
+    authors: ['R. Tao*', 'M. Kim*', 'X. Zeng', 'K. Ogawa', 'H. Che', 'S. Wang', 'X. Wang', 'N. Hovakimyan'],
+    venue: 'arXiv preprint arXiv:2612.47515, 2026',
+    tag: 'Under review',
+    year: 2026,
+    note: 'Co-first author',
+    links: [
+      { label: 'PDF', href: 'https://arxiv.org/pdf/2612.47515' },
+      { label: 'arXiv', href: 'https://arxiv.org/abs/2612.47515' },
+    ],
+    selected: true,
+  },
+];
+
 export const journals: Pub[] = [
   {
     title: 'DiffTune: Auto-Tuning through Auto-Differentiation',

@@ -5,13 +5,13 @@ import PostList from '../components/PostList.astro';
 import SeriesCard from '../components/SeriesCard.astro';
 import PubList from '../components/PubList.astro';
 import { profile, news, education } from '../data/profile';
-import { journals, conferences } from '../data/publications';
+import { preprints, journals, conferences } from '../data/publications';
 import { seriesList } from '../data/series';
 import { getPosts, postsInSeries } from '../lib/posts';
 
 const posts = await getPosts();
 const latest = posts.slice(0, 3);
-const selected = [...journals, ...conferences].filter((p) => p.selected).sort((a, b) => b.year - a.year);
+const selected = [...preprints, ...journals, ...conferences].filter((p) => p.selected).sort((a, b) => b.year - a.year);
 const featured = Object.entries(seriesList).map(([id, s]) => ({ id, s, count: postsInSeries(posts, id).length }));
 ---
 

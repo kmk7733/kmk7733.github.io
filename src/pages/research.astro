@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PubList from '../components/PubList.astro';
-import { journals, conferences, workshops, patents, reviewing } from '../data/publications';
+import { preprints, journals, conferences, workshops, patents, reviewing } from '../data/publications';
 ---
 
 <Base title="Research" description="Publications and research interests of Minkyung Kim.">
@@ -20,6 +20,11 @@ import { journals, conferences, workshops, patents, reviewing } from '../data/pu
   <p class="scholar">
     Full list on <a href="https://scholar.google.com/citations?user=y6bf1pQAAAAJ">Google Scholar</a>. * equal contribution.
   </p>
+
+  <section class="card">
+    <h2 class="label">Under review</h2>
+    <PubList pubs={preprints} />
+  </section>
 
   <section class="card">
     <h2 class="label">Journal articles</h2>
