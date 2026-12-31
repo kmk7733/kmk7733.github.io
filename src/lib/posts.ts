@@ -75,3 +75,6 @@ export function excerpt(post: Post, max = 140): string {
     .trim();
   return text.length > max ? text.slice(0, max).trimEnd() + '…' : text;
 }
+
+/** 'en' when the text has no Hangul, otherwise the given language (for lang attributes). */
+export const textLang = (text: string, fallback: string) => (/[\u3131-\uD79D]/.test(text) ? fallback : 'en');

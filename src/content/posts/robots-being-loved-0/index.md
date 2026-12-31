@@ -1,5 +1,5 @@
 ---
-title: "연재를 시작하며"
+title: "Starting the Series"
 date: 2026-01-01
 tags: [robots]
 lang: ko

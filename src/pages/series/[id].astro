@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { seriesList } from '../../data/series';
-import { getPosts, getTranslations, postsInSeries, shortDate } from '../../lib/posts';
+import { getPosts, getTranslations, postsInSeries, shortDate, textLang } from '../../lib/posts';
 
 export function getStaticPaths() {
   return Object.keys(seriesList).map((id) => ({ params: { id } }));
@@ -41,8 +41,8 @@ const ko = s.lang === 'ko';
           <a href={`/blog/${e.id}/`}>
             <span class="ep">EP.{e.data.episode}</span>
             <span class="t">
-              {e.data.title}
-              {translations.get(e.id) && (
+              <span lang={textLang(e.data.title, e.data.lang)}>{e.data.title}</span>
+              {translations.get(e.id) && translations.get(e.id)!.data.title !== e.data.title && (
                 <span class="t-en" lang="en">
                   {translations.get(e.id)!.data.title}
                 </span>

@@ -1,6 +1,6 @@
 ---
 import { seriesList } from '../data/series';
-import { shortDate, getTranslations, type Post } from '../lib/posts';
+import { shortDate, getTranslations, textLang, type Post } from '../lib/posts';
 
 interface Props {
   posts: Post[];
@@ -35,7 +35,7 @@ for (const p of posts) {
                       {s.title} · EP.{p.data.episode}
                     </span>
                   )}
-                  {p.data.title}
+                  <span lang={textLang(p.data.title, p.data.lang)}>{p.data.title}</span>
                   {translations.has(p.id) && (
                     <span class="en" title="Korean and English versions" lang="en">
                       KOR/EN

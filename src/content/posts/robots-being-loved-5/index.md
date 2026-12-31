@@ -1,5 +1,5 @@
 ---
-title: "사랑받는 로봇, 사랑하는 사람들 (끝)"
+title: "Loved Robots, Loving People (The End)"
 date: 2026-06-01 # original post had no date; estimated
 tags: [robots]
 lang: ko

@@ -1,5 +1,5 @@
 ---
-title: "너의 이름은"
+title: "What’s Your Name?"
 date: 2026-02-28
 tags: [robots]
 lang: ko

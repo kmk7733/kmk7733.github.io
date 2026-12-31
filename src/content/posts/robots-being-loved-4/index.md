@@ -1,5 +1,5 @@
 ---
-title: "자연스럽게"
+title: "Naturally"
 date: 2026-05-18
 tags: [robots]
 lang: ko

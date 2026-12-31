@@ -12,6 +12,7 @@ import {
   excerpt,
   countBlocks,
   type Post,
+  textLang,
 } from '../../lib/posts';
 
 export async function getStaticPaths() {
@@ -65,8 +66,12 @@ const t = ko
           </a>
         )
       }
-      <h1>{data.title}</h1>
-      {translation && <p class="title-en" lang="en">{translation.data.title}</p>}
+      <h1 lang={textLang(data.title, data.lang)}>{data.title}</h1>
+      {translation && translation.data.title !== data.title && (
+        <p class="title-en" lang="en">
+          {translation.data.title}
+        </p>
+      )}
       <p class="meta">
         <time datetime={data.date?.toISOString()}>{formatDate(data.date, data.lang)}</time>
         {

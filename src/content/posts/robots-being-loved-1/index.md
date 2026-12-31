@@ -1,5 +1,5 @@
 ---
-title: "시선을 붙드는 것"
+title: "What Holds Our Gaze"
 date: 2026-01-15
 tags: [robots]
 lang: ko
