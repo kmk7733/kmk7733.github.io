@@ -90,6 +90,7 @@ const featured = Object.entries(seriesList).map(([id, s]) => ({ id, s, count: po
   <section class="card">
     <h2 class="label">Selected publications</h2>
     <PubList pubs={selected} />
+    <p class="equal">* Equal contribution</p>
     <a class="more" href="/research/">All publications →</a>
   </section>
 
@@ -166,6 +167,11 @@ const featured = Object.entries(seriesList).map(([id, s]) => ({ id, s, count: po
     display: block;
     font-size: 0.875rem;
     color: var(--muted);
+  }
+  .equal {
+    margin: 0.6rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--faint);
   }
   .latest {
     margin-top: 0.75rem;

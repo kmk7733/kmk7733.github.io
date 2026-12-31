@@ -27,7 +27,7 @@ export const tagLabels: Record<string, string> = {
 
 // Short dated updates for the home page. Newest first.
 export const news: { date: string; text: string; href?: string }[] = [
-  { date: '2026.12', text: 'Our paper DeSimplex, a runtime assurance architecture for learning-enabled autonomy, is now on arXiv (co-first author).', href: 'https://arxiv.org/abs/2612.47515' },
+  { date: '2026.12', text: 'Our paper DeSimplex, a runtime assurance architecture for learning-enabled autonomy, is now on arXiv.', href: 'https://arxiv.org/abs/2612.47515' },
   { date: '2026.10', text: 'Kestrel Robotics was named one of 7 finalists (from 100+ teams) at the Grainger Engineering Tech Startup Challenge (GETSC).' },
   { date: '2026.06', text: 'Presented MUSE at ICRA 2026 in Vienna, with IEEE RAS travel support.' },
 ];

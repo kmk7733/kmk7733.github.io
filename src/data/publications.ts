@@ -22,7 +22,6 @@ export const preprints: Pub[] = [
     venue: 'arXiv preprint arXiv:2612.47515, 2026',
     tag: 'Under review',
     year: 2026,
-    note: 'Co-first author',
     links: [
       { label: 'PDF', href: 'https://arxiv.org/pdf/2612.47515' },
       { label: 'arXiv', href: 'https://arxiv.org/abs/2612.47515' },
